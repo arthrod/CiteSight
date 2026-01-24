@@ -1,0 +1,42 @@
+# =============================================================================
+# CiteSight Docker Compose Configuration
+# =============================================================================
+# Usage:
+#   1. Copy .env.example to .env and fill in your API key
+#   2. Run: docker-compose up --build
+#   3. Access: http://localhost:3000
+# =============================================================================
+
+version: '3.8'
+
+services:
+  citesight:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Required: Your CourtListener API key
+        VITE_COURTLISTENER_API_KEY: ${VITE_COURTLISTENER_API_KEY}
+        VITE_COURTLISTENER_BASE_URL: ${VITE_COURTLISTENER_BASE_URL:-https://www.courtlistener.com/api/rest/v4}
+        # Optional: Build mode (self-hosted is default)
+        VITE_BUILD_MODE: ${VITE_BUILD_MODE:-self-hosted}
+        # Optional: LlamaParse API key for PDF extraction
+        VITE_LLAMA_CLOUD_API_KEY: ${VITE_LLAMA_CLOUD_API_KEY:-}
+        # Optional: Cloudflare Turnstile (bot protection)
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+    ports:
+      - "${CITESIGHT_PORT:-3000}:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+# =============================================================================
+# Notes:
+# - VITE_ variables are baked at build time, not runtime
+# - To change API keys, rebuild with: docker-compose up --build
+# - Default port is 3000, override with CITESIGHT_PORT=8080
+# =============================================================================

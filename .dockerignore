@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+
+# Build output (we build fresh in container)
+dist
+
+# Version control
+.git
+.gitignore
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# IDE and editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# Documentation and planning
+*.md
+!README.md
+.planning
+.claude
+CHANGELOG.md
+
+# Test files
+coverage
+*.test.ts
+*.spec.ts
+__tests__
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Deployment configs for other platforms
+netlify.toml
+vercel.json

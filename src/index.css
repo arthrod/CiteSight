@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark, tech-forward theme with amber accents */
+    --background: 240 10% 8%;
+    --foreground: 45 20% 96%;
+
+    --card: 240 8% 12%;
+    --card-foreground: 45 20% 96%;
+
+    --popover: 240 8% 12%;
+    --popover-foreground: 45 20% 96%;
+
+    --primary: 45 93% 58%;
+    --primary-foreground: 240 10% 8%;
+
+    --secondary: 240 6% 18%;
+    --secondary-foreground: 45 20% 96%;
+
+    --muted: 240 6% 18%;
+    --muted-foreground: 45 10% 70%;
+
+    --accent: 45 93% 58%;
+    --accent-foreground: 240 10% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 20%;
+    --input: 240 6% 20%;
+    --ring: 45 93% 58%;
+
+    /* CiteSight specific design tokens */
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 58%;
+    --warning-foreground: 240 10% 8%;
+    --error: 0 72% 51%;
+    --error-foreground: 0 0% 100%;
+    
+    /* Modern gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 93% 58%), hsl(45 93% 68%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 10% 8%) 0%, hsl(240 8% 15%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 93% 58%) 0%, hsl(38 90% 60%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(240 8% 12%), hsl(240 10% 8%));
+    
+    /* Modern shadows with amber glow */
+    --shadow-soft: 0 1px 3px 0 hsl(240 10% 5% / 0.5);
+    --shadow-medium: 0 4px 12px 0 hsl(240 10% 5% / 0.6);
+    --shadow-strong: 0 8px 25px -8px hsl(45 93% 58% / 0.25);
+    --shadow-glow: 0 0 40px hsl(45 93% 58% / 0.15);
+    
+    /* Smooth animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 240 8% 12%;
+    --sidebar-foreground: 45 20% 96%;
+    --sidebar-primary: 45 93% 58%;
+    --sidebar-primary-foreground: 240 10% 8%;
+    --sidebar-accent: 240 6% 18%;
+    --sidebar-accent-foreground: 45 20% 96%;
+    --sidebar-border: 240 6% 20%;
+    --sidebar-ring: 45 93% 58%;
+  }
+
+  .dark {
+    /* Even darker mode - deeper blacks */
+    --background: 240 10% 5%;
+    --foreground: 45 20% 98%;
+
+    --card: 240 8% 8%;
+    --card-foreground: 45 20% 98%;
+
+    --popover: 240 8% 8%;
+    --popover-foreground: 45 20% 98%;
+
+    --primary: 45 93% 60%;
+    --primary-foreground: 240 10% 5%;
+
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 45 20% 98%;
+
+    --muted: 240 6% 15%;
+    --muted-foreground: 45 10% 75%;
+
+    --accent: 45 93% 60%;
+    --accent-foreground: 240 10% 5%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 18%;
+    --input: 240 6% 18%;
+    --ring: 45 93% 60%;
+    --sidebar-background: 240 8% 8%;
+    --sidebar-foreground: 45 20% 98%;
+    --sidebar-primary: 45 93% 60%;
+    --sidebar-primary-foreground: 240 10% 5%;
+    --sidebar-accent: 240 6% 15%;
+    --sidebar-accent-foreground: 45 20% 98%;
+    --sidebar-border: 240 6% 18%;
+    --sidebar-ring: 45 93% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
